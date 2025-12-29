@@ -1,0 +1,117 @@
+# ============================================================================
+# IMPORTANT: Security - Never commit sensitive data
+# ============================================================================
+
+# Environment files with API keys and secrets
+.env
+.env.local
+.env.production
+*.env
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ============================================================================
+# Node.js / Frontend
+# ============================================================================
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================================================
+# Data Files - User Uploads and Generated Files
+# ============================================================================
+
+# Uploaded documents (user data - privacy)
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+
+# Generated presentations (output files)
+backend/data/outputs/*
+!backend/data/outputs/.gitkeep
+
+# Temporary files
+backend/data/temp/*
+!backend/data/temp/.gitkeep
+
+# Sample files that were generated during testing
+generated-presentation.pptx
+test-presentation.pptx
+
+# ============================================================================
+# IDE / Editor
+# ============================================================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================================================
+# Logs
+# ============================================================================
+
+*.log
+logs/
+*.log.*
+
+# ============================================================================
+# OS
+# ============================================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================================
+# Archives
+# ============================================================================
+
+*.tar.gz
+*.zip
+*.rar
+
+# ============================================================================
+# Other
+# ============================================================================
+
+# Screenshots for testing
+*.png
+output_screenshot.png

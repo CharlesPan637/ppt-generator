@@ -1,0 +1,131 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          QUICK SETUP - Windows 11 + WSL + Your Document         ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📋 WHAT YOU NEED:
+✓ Windows 11 with WSL installed
+✓ OpenAI API key (get from platform.openai.com)
+✓ Your Word document
+
+═══════════════════════════════════════════════════════════════════
+
+🚀 FASTEST METHOD - Download as ZIP
+
+ON REMOTE SERVER (where you are now):
+────────────────────────────────────────────────────────────────
+cd /root
+tar -czf ppt-generator.tar.gz ppt-generator/
+# Tell me when done, I'll help you download it
+
+ON YOUR WINDOWS MACHINE (in WSL):
+────────────────────────────────────────────────────────────────
+# Download the file (use WinSCP, SFTP, or SCP)
+# Then in WSL:
+cd ~
+tar -xzf /mnt/c/Users/YOUR_USERNAME/Downloads/ppt-generator.tar.gz
+cd ppt-generator
+
+═══════════════════════════════════════════════════════════════════
+
+⚙️ SETUP IN WSL (one-time)
+
+1. Install Python/Node (if needed):
+   sudo apt update
+   sudo apt install python3.12 python3-pip nodejs npm -y
+
+2. Install uv:
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   export PATH="$HOME/.local/bin:$PATH"
+
+3. Setup Backend:
+   cd ~/ppt-generator/backend
+   uv venv
+   source .venv/bin/activate
+   uv pip install -r requirements.txt
+
+   # Create .env file with YOUR API key:
+   nano .env
+   # Add: OPENAI_API_KEY=sk-your-actual-key-here
+   # Save: Ctrl+O, Enter, Ctrl+X
+
+4. Setup Frontend:
+   cd ~/ppt-generator/frontend
+   npm install
+
+═══════════════════════════════════════════════════════════════════
+
+▶️ RUN IT (every time)
+
+TERMINAL 1 - Backend:
+────────────────────────────────────────────────────────────────
+cd ~/ppt-generator/backend
+source .venv/bin/activate
+python app.py
+
+TERMINAL 2 - Frontend:
+────────────────────────────────────────────────────────────────
+cd ~/ppt-generator/frontend
+npm run dev
+
+BROWSER (on Windows):
+────────────────────────────────────────────────────────────────
+Open: http://localhost:5173
+
+═══════════════════════════════════════════════════════════════════
+
+📄 USE YOUR WORD DOCUMENT
+
+Option 1: Upload through web interface
+  → Click "Select File"
+  → Browse to your document
+  → Can access Windows files via /mnt/c/Users/...
+
+Option 2: Copy to WSL first
+  cp /mnt/c/Users/YOUR_NAME/Documents/your-doc.docx ~/
+  → Then upload through web interface
+
+Option 3: Test with sample first
+  ~/ppt-generator/sample_document.docx
+
+═══════════════════════════════════════════════════════════════════
+
+🐛 QUICK FIXES
+
+Can't connect? Check if backend is running:
+  curl http://localhost:8000/api/health
+
+Port already in use:
+  lsof -ti:8000 | xargs kill -9
+
+Module not found:
+  cd ~/ppt-generator/backend
+  source .venv/bin/activate
+  uv pip install -r requirements.txt
+
+Frontend issues:
+  cd ~/ppt-generator/frontend
+  rm -rf node_modules
+  npm install
+
+═══════════════════════════════════════════════════════════════════
+
+📚 DETAILED GUIDES:
+• SETUP_LOCAL_WINDOWS.md - Complete step-by-step guide
+• START_HERE.md - If new to the code
+• LEARNING_GUIDE.md - Understanding the code
+• README.md - Full documentation
+
+═══════════════════════════════════════════════════════════════════
+
+✅ VERIFY IT WORKS:
+
+1. Backend health: curl http://localhost:8000/api/health
+2. Frontend: curl http://localhost:5173
+3. Browser: http://localhost:5173
+4. Upload sample: ~/ppt-generator/sample_document.docx
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 SUCCESS = You see the upload page in your browser!
+
+Questions? Read SETUP_LOCAL_WINDOWS.md for detailed help.
